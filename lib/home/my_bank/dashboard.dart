@@ -18,7 +18,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         appBar: AppBar(
           centerTitle: true,
           title: Text(
-            'Funtech Bank',
+            'Funtech Bank Account',
             style: TextStyle(
               fontSize: 18,
               color: Colors.white,
