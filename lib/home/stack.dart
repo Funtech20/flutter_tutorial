@@ -95,7 +95,7 @@ class _StackScreenState extends State<StackScreen> {
             ],
           ),
           SizedBox(height: 30), // Add spacing below the profile section
-          //  Divider(height: 80, thickness: 1, color: Colors.blue[300]),
+          Divider(height: 80, thickness: 1, color: Colors.blue[300]),
           SizedBox(height: 100),
           Center(
             child: Text(
