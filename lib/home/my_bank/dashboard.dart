@@ -240,6 +240,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                         ],
                       ),
+                      
                       child: Column(
                         mainAxisAlignment: .spaceAround,
                         children: [
