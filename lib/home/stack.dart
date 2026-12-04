@@ -34,7 +34,7 @@ class _StackScreenState extends State<StackScreen> {
                 decoration: const BoxDecoration(
                   color: Color.fromARGB(255, 145, 183, 214),
                   image: DecorationImage(
-                    image: AssetImage('images/bg2.png'),
+                    image: AssetImage('assets/images/bg2.png'),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -47,7 +47,7 @@ class _StackScreenState extends State<StackScreen> {
                   height: 120,
                   decoration: BoxDecoration(
                     image: const DecorationImage(
-                      image: AssetImage('images/ima1.png'),
+                      image: AssetImage('assets/images/ima1.png'),
                       fit: BoxFit.cover,
                     ),
                     color: const Color.fromARGB(255, 149, 143, 143),
@@ -82,7 +82,7 @@ class _StackScreenState extends State<StackScreen> {
                       'John Doe',
                       style: TextStyle(
                         fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                     Text(
