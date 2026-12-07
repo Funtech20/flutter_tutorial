@@ -11,10 +11,10 @@ class Stackcont extends StatefulWidget {
 }
 
 class _StackcontState extends State<Stackcont> {
-// Variable Counter plus 2
-  int _counter = 0;
+// Variable Counter 
+  num _counter = 0;
 
-  // Function for increment
+  // Function for increment by 2
   void _incrementCounter() {
     setState(() {
       _counter+=2;
@@ -25,7 +25,7 @@ class _StackcontState extends State<Stackcont> {
   void _decrementCounter() {
     setState(() {
       if( _counter > 0) {
-        _counter--;
+        _counter-=2;
       }
     });
   }
