@@ -1,8 +1,10 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-//import 'package:rent_app/home/my_bank/dashboard.dart';
-// import 'package:rent_app/home/stack.dart';
+import 'package:rent_app/home/list_view/list_view.dart';
+import 'package:rent_app/home/my_bank/cached.dart';
+import 'package:rent_app/home/my_bank/dashboard.dart';
+import 'package:rent_app/home/stack.dart';
 import 'student/stackcount.dart';
 
 void main() {
@@ -26,7 +28,7 @@ class MyApp extends StatelessWidget {
       builder: DevicePreview.appBuilder,
       debugShowCheckedModeBanner: false,
       title: 'Funtech Bank App',
-      home: Stackcont(),
+      home: DashboardScreen(),
     );
   }
 }

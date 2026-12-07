@@ -18,18 +18,18 @@ class _ProfilescreenState extends State<Profilescreen> {
         height: double.infinity,
         decoration: BoxDecoration(
           image: const DecorationImage(
-            image: AssetImage('images/bg2.png'),
+            image: AssetImage('assets/images/bg2.png'),
             fit: BoxFit.cover,
           ),
         ),
         child: Column(
           children: [
             Image(
-              image: AssetImage('images/ima1.png'),
+              image: AssetImage('assets/images/ima1.png'),
               width: 100,
               height: 100,
             ),
-            Image.asset('images/ima1.png', width: 100, height: 100),
+            Image.asset('assets/images/ima1.png', width: 100, height: 100),
 
             Image.network(
               'https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',

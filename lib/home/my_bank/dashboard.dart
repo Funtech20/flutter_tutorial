@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:rent_app/home/list_view/gridview.dart';
 import 'package:rent_app/home/my_bank/ProfileScreen.dart';
+import 'package:rent_app/home/my_bank/gridviewbuilder.dart';
+import 'package:rent_app/home/my_bank/listviewbuild.dart';
+import 'package:rent_app/home/my_bank/modeldata2.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -38,15 +42,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
             // height: double.infinity,
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage('images/bg2.png'),
+                image: AssetImage('assets/images/bg2.png'),
                 fit: BoxFit.cover,
               ),
             ),
             child: Column(
-              mainAxisAlignment: .start,
-              crossAxisAlignment: .start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Welcome and profile section
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -87,7 +90,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       child: const CircleAvatar(
                         radius: 25,
                         backgroundColor: Color.fromRGBO(128, 215, 201, 1),
-                        backgroundImage: AssetImage('images/profile.png'),
+                        backgroundImage: AssetImage(
+                          'assets/images/profile.png',
+                        ),
                       ),
                     ),
                   ],
@@ -110,7 +115,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     borderRadius: BorderRadius.circular(22),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.green.withOpacity(0.25),
+                        color: Colors.green.withValues(alpha: 0.25),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
@@ -161,10 +166,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.15),
+                              color: Colors.white.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: Colors.white.withOpacity(0.15),
+                                color: Colors.white.withValues(alpha: 0.15),
                               ),
                             ),
                             child: Row(
@@ -193,10 +198,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Container(
                         padding: EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.15),
+                          color: Colors.white.withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withValues(alpha: 0.2),
                           ),
                         ),
                         child: Icon(
@@ -224,145 +229,188 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 // Quick Actions Items
                 Row(
                   mainAxisAlignment: .spaceAround,
+
                   children: [
                     // Item 1 - Transfer
-                    Container(
-                      padding: EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: Color(0xFFE8F1FF),
-                        border: Border.all(color: Color(0xFFD5E5FF)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.blue.withOpacity(0.06),
-                            blurRadius: 8,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      
-                      child: Column(
-                        mainAxisAlignment: .spaceAround,
-                        children: [
-                          Icon(
-                            Iconsax.money_send,
-                            color: Color(0xFF2563EB),
-                            size: 30,
-                          ),
-                          Text(
-                            'Transfer',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF1E3A8A),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          // Handle grid View Screem navigation here
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const GridViewScreen(),
                             ),
+                          );
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            color: Color(0xFFE8F1FF),
+                            border: Border.all(color: Color(0xFFD5E5FF)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.blue.withValues(alpha: 0.06),
+                                blurRadius: 8,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
                           ),
-                        ],
+                          child: Column(
+                            mainAxisAlignment: .spaceAround,
+                            children: [
+                              Icon(
+                                Iconsax.arrow_up_1,
+                                color: Color(0xFF2563EB),
+                                size: 30,
+                              ),
+                              Text(
+                                'Grid View',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF1E3A8A),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
 
                     // Item 2 - Airtime
-                    Container(
-                      padding: EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: Color(0xFFE6F7EE),
-                        border: Border.all(color: Color(0xFFC8EAD5)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.green.withOpacity(0.06),
-                            blurRadius: 8,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisAlignment: .spaceAround,
-                        children: [
-                          Icon(
-                            Iconsax.call,
-                            color: Color(0xFF16A34A),
-                            size: 30,
-                          ),
-                          Text(
-                            'Airtime',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF166534),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          // Handle Airtime navigation here
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const ListViewBuilderScreen(),
                             ),
+                          );
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            color: Color(0xFFE6F7EE),
+                            border: Border.all(color: Color(0xFFC8EAD5)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.green.withValues(alpha: 0.06),
+                                blurRadius: 8,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
                           ),
-                        ],
+                          child: Column(
+                            mainAxisAlignment: .spaceAround,
+                            children: [
+                              Icon(
+                                Iconsax.call,
+                                color: Color(0xFF16A34A),
+                                size: 30,
+                              ),
+                              Text(
+                                'List View Builder',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF166534),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
 
                     // Item 3 - Data
-                    Container(
-                      padding: EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: Color(0xFFFFF4E5),
-                        border: Border.all(color: Color(0xFFFFE1B5)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.orange.withOpacity(0.06),
-                            blurRadius: 8,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisAlignment: .spaceAround,
-                        children: [
-                          Icon(
-                            Iconsax.wifi,
-                            color: Color(0xFFF59E0B),
-                            size: 30,
-                          ),
-                          Text(
-                            'Data',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF92400E),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          // Handle Data navigation here
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const GridViewBuilderScreen(),
                             ),
+                          );
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            color: Color(0xFFFFF4E5),
+                            border: Border.all(color: Color(0xFFFFE1B5)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.orange.withValues(alpha: 0.06),
+                                blurRadius: 8,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
                           ),
-                        ],
+                          child: Column(
+                            mainAxisAlignment: .spaceAround,
+                            children: [
+                              Icon(
+                                Iconsax.wifi,
+                                color: Color(0xFFF59E0B),
+                                size: 30,
+                              ),
+                              Text(
+                                'Grid View Builder',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF92400E),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
 
                     // Item 4 - Bills
-                    Container(
-                      padding: EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: Color(0xFFF1EAFE),
-                        border: Border.all(color: Color(0xFFE0D2FC)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.purple.withOpacity(0.06),
-                            blurRadius: 8,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisAlignment: .spaceAround,
-                        children: [
-                          Icon(
-                            Iconsax.receipt_2,
-                            color: Color(0xFF9333EA),
-                            size: 30,
-                          ),
-                          Text(
-                            'Bills',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF6B21A8),
+                    Expanded(
+                      child: Container(
+                        padding: EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: Color(0xFFF1EAFE),
+                          border: Border.all(color: Color(0xFFE0D2FC)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.purple.withValues(alpha: 0.06),
+                              blurRadius: 8,
+                              offset: Offset(0, 3),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisAlignment: .spaceAround,
+                          children: [
+                            Icon(
+                              Iconsax.receipt_2,
+                              color: Color(0xFF9333EA),
+                              size: 30,
+                            ),
+                            Text(
+                              'Bills',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF6B21A8),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -381,161 +429,31 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 space,
                 // Transaction 1 - Money Received
-                Container(
-                  padding: EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: Color(0xFFE6F7EE),
-                    border: Border.all(color: Color(0xFFC8EAD5)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.green.withOpacity(0.06),
-                        blurRadius: 8,
-                        offset: Offset(0, 3),
+                ListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount:
+                      modelData2.length, // Number of transactions to display
+                  itemBuilder: (context, index) {
+                    final transaction = modelData2[index];
+                    return ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: Colors.green.shade100,
+                        child: Icon(transaction.icon, color: Colors.green),
                       ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: .spaceEvenly,
-                    children: [
-                      Icon(
-                        Iconsax.arrow_down_2,
-                        color: Color(0xFF16A34A),
-                        size: 26,
-                      ),
-                      Column(
-                        crossAxisAlignment: .start,
-                        children: [
-                          Text(
-                            'Money Received',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                          Text(
-                            'Today, 9:30 AM',
-                            style: TextStyle(color: Colors.grey, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                      Text(
-                        '+₦50,000',
+                      title: Text(transaction.title),
+                      subtitle: Text(transaction.subtitle),
+                      trailing: Text(
+                        '£${transaction.amount.toStringAsFixed(2)}',
                         style: TextStyle(
-                          color: Color(0xFF16A34A),
+                          color: Colors.green,
                           fontWeight: FontWeight.bold,
-                          fontSize: 15,
                         ),
                       ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
-
-                space,
-
-                // Transaction 2 - Money Sent
-                Container(
-                  padding: EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: Color(0xFFFFEEEE),
-                    border: Border.all(color: Color(0xFFFACACA)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.red.withOpacity(0.06),
-                        blurRadius: 8,
-                        offset: Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: .spaceEvenly,
-                    children: [
-                      Icon(
-                        Iconsax.arrow_up_3,
-                        color: Color(0xFFDC2626),
-                        size: 26,
-                      ),
-                      Column(
-                        crossAxisAlignment: .start,
-                        children: [
-                          Text(
-                            'Money Sent',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                          Text(
-                            'Today, 11:45 AM',
-                            style: TextStyle(color: Colors.grey, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                      Text(
-                        '-₦20,000',
-                        style: TextStyle(
-                          color: Color(0xFFDC2626),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                space,
-
-                // Transaction 3 - Bill Payment
-                Container(
-                  padding: EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: Color(0xFFFFF4E5),
-                    border: Border.all(color: Color(0xFFFFE1B5)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.orange.withAlpha(5),
-                        blurRadius: 8,
-                        offset: Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: .spaceEvenly,
-                    children: [
-                      Icon(
-                        Iconsax.receipt_2,
-                        color: Color(0xFFF59E0B),
-                        size: 26,
-                      ),
-                      Column(
-                        crossAxisAlignment: .start,
-                        children: [
-                          Text(
-                            'Electricity Bill',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                          Text(
-                            'Yesterday, 4:20 PM',
-                            style: TextStyle(color: Colors.grey, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                      Text(
-                        '-₦15,000',
-                        style: TextStyle(
-                          color: Color(0xFFF59E0B),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                // Add more transactions as needed
               ],
             ),
           ),
