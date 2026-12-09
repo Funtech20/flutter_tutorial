@@ -5,6 +5,7 @@ import 'package:rent_app/home/my_bank/ProfileScreen.dart';
 import 'package:rent_app/home/my_bank/gridviewbuilder.dart';
 import 'package:rent_app/home/my_bank/listviewbuild.dart';
 import 'package:rent_app/home/my_bank/modeldata2.dart';
+import 'package:rent_app/student/screenview.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -15,6 +16,18 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   final space = const SizedBox(height: 15);
+  final space2 = const SizedBox(width: 10);
+  final List<String> _sex = ['Male', 'Female', 'None'];
+  String? _selectedItem;
+
+  bool _isVisible = true;
+
+  void _isBalanceHiddle() {
+    setState(() {
+      _isVisible = !_isVisible;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -100,120 +113,204 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 space,
 
                 // Balance Card Section
-                Container(
-                  padding: const EdgeInsets.all(22),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [
-                        Color(0xFF166534),
-                        Color(0xFF22C55E),
-                        Color(0xFF4ADE80),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(22),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.green.withValues(alpha: 0.25),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
+                MaterialButton(
+                  padding: EdgeInsets.zero,
+                  minWidth: double.infinity,
+                  elevation: 0,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ScreenShow(),
                       ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.account_balance_wallet_outlined,
-                                color: Colors.white70,
-                                size: 18,
-                              ),
-                              SizedBox(width: 8),
-                              Text(
-                                'Available Balance',
-                                style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          SizedBox(height: 12),
-
-                          Text(
-                            '₦250,000,000',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-
-                          SizedBox(height: 16),
-
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.15),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xFF166534),
+                          Color(0xFF22C55E),
+                          Color(0xFF4ADE80),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(22),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.green.withValues(alpha: 0.25),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
                               children: [
-                                Text(
-                                  'Acc: 0123434347',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 13,
-                                    letterSpacing: 1,
-                                  ),
+                                Icon(
+                                  Icons.account_balance_wallet_outlined,
+                                  color: Colors.white70,
+                                  size: 18,
                                 ),
                                 SizedBox(width: 8),
-                                Icon(
-                                  Icons.copy,
-                                  color: Colors.white70,
-                                  size: 14,
+                                Text(
+                                  'Available Balance',
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                //    space2,
+                                IconButton(
+                                  onPressed: _isBalanceHiddle,
+                                  icon: Icon(
+                                    Iconsax.eye_slash,
+                                    color: Colors.black,
+                                    size: 18,
+                                  ),
                                 ),
                               ],
                             ),
-                          ),
-                        ],
-                      ),
 
-                      Container(
-                        padding: EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.15),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.2),
+                            SizedBox(height: 12),
+
+                            Text(
+                              _isVisible == false ? '₦250,000,000' : 'XXXXXXX',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+
+                            SizedBox(height: 16),
+
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.15),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Acc: 0123434347',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 13,
+                                      letterSpacing: 1,
+                                    ),
+                                  ),
+                                  SizedBox(width: 8),
+                                  Icon(
+                                    Icons.copy,
+                                    color: Colors.white70,
+                                    size: 14,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        Container(
+                          padding: EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.15),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.2),
+                            ),
+                          ),
+                          child: Icon(
+                            Iconsax.wallet_add4,
+                            size: 34,
+                            color: Colors.white,
                           ),
                         ),
-                        child: Icon(
-                          Iconsax.wallet_add4,
-                          size: 34,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 space,
+
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(Colors.amber),
+                      shape: MaterialStateProperty.all(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16.0),
+                        ),
+                      ),
+                    ),
+
+                    onPressed: null,
+                    child: Text('Login'),
+                  ),
+                ),
+                space,
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {},
+                        label: Text('Click '),
+                        icon: Icon(Icons.ac_unit),
+                      ),
+                    ),
+                    space2,
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {},
+                        child: Text('Click here'),
+                      ),
+                    ),
+                    space2,
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        icon: Icon(Icons.ac_unit),
+                        onPressed: () {},
+                        label: Text('data'),
+                      ),
+                    ),
+                  ],
+                ),
+
+                DropdownButton<String>(
+                  padding: EdgeInsets.all(8),
+                  menuWidth: 100,
+
+                  value: _selectedItem,
+                  hint: Text('Select your sex'),
+                  //     icon: Icon(Icons.person_2_outlined),
+                  iconSize: 50,
+                  isExpanded: true,
+                  items: _sex.map((a) {
+                    return DropdownMenuItem<String>(value: a, child: Text(a));
+                  }).toList(),
+                  onChanged: (String? newVale) {
+                    setState(() => _selectedItem = newVale);
+                  },
+                ),
                 // Quick Action
                 Text(
                   'Quick Actions',
@@ -225,7 +322,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
                 space,
-
                 // Quick Actions Items
                 Row(
                   mainAxisAlignment: .spaceAround,
